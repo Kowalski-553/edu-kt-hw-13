@@ -1,3 +1,54 @@
 <resources>
-    <string name="app_name">edu-kt-hw-13</string>
+    <string name="app_name">Солнечная система</string>
+
+    <string name="screen_title">Солнечная система</string>
+    <string name="screen_subtitle">Планеты по порядку от Солнца</string>
+
+    <string name="planet_sun">Солнце</string>
+    <string name="planet_mercury">Меркурий</string>
+    <string name="planet_venus">Венера</string>
+    <string name="planet_earth">Земля</string>
+    <string name="planet_mars">Марс</string>
+    <string name="planet_jupiter">Юпитер</string>
+    <string name="planet_saturn">Сатурн</string>
+    <string name="planet_uranus">Уран</string>
+    <string name="planet_neptune">Нептун</string>
+    <string name="planet_pluto">Плутон</string>
+
+    <string name="sun_type">Звезда</string>
+    <string name="sun_diameter">Диаметр: 1 392 700 км</string>
+    <string name="diameter_format">Диаметр: %1$s км</string>
+    <string name="distance_format">От Солнца: %1$s млн км</string>
+
+    <string name="planet_is_planet">Планета</string>
+    <string name="planet_is_not_planet">Не планета</string>
+
+    <string name="empty_planets_title">Пока нет планет</string>
+    <string name="empty_planets_hint">Нажмите «+», чтобы добавить первую планету</string>
+
+    <string name="new_planet_title">Новая планета</string>
+    <string name="edit_planet_title">Редактирование планеты</string>
+
+    <string name="field_name">Название</string>
+    <string name="field_diameter">Диаметр, км</string>
+    <string name="field_distance">Расстояние от Солнца, млн км</string>
+    <string name="field_image">Картинка</string>
+
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отменить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_delete_planet">Удалить планету</string>
+
+    <string name="error_name_empty">Введите название планеты</string>
+    <string name="error_diameter_invalid">Введите целое число больше нуля</string>
+    <string name="error_distance_invalid">Введите число больше нуля</string>
+    <string name="error_image_empty">Выберите планету из списска</string>
+
+    <string name="delete_planet_title">Удалить планету?</string>
+    <string name="delete_planet_message">«%1$s» будет удалена из списка.</string>
+
+    <string name="message_saved">Планета сохранена</string>
+    <string name="message_deleted">Планета удалена</string>
+
+    <string name="fab_add_planet">Добавить планету</string>
 </resources>

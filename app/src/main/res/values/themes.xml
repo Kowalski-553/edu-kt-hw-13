@@ -1,9 +1,58 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Edukthw13" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <!-- тема приложения на основе палитры на основе иконки приложени -->
+    <style name="Base.Theme.Edukthw13" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/space_background</item>
+        <item name="android:colorBackground">@color/space_background</item>
+
+        <item name="colorPrimary">@color/space_primary</item>
+        <item name="colorOnPrimary">@color/space_on_primary</item>
+        <item name="colorPrimaryContainer">@color/space_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/space_on_primary_container</item>
+        <item name="colorSecondary">@color/space_secondary</item>
+        <item name="colorOnSecondary">@color/space_on_secondary</item>
+        <item name="colorTertiary">@color/space_tertiary</item>
+
+        <item name="colorSurface">@color/space_surface</item>
+        <item name="colorOnSurface">@color/space_text_primary</item>
+        <item name="colorSurfaceVariant">@color/space_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/space_text_secondary</item>
+        <item name="colorOutline">@color/space_outline</item>
+        <item name="colorOutlineVariant">@color/space_outline_variant</item>
+
+        <item name="colorSurfaceDim">@color/space_background</item>
+        <item name="colorSurfaceBright">@color/space_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/space_background</item>
+        <item name="colorSurfaceContainerLow">@color/space_surface</item>
+        <item name="colorSurfaceContainer">@color/space_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/space_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/space_surface_highest</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
     <style name="Theme.Edukthw13" parent="Base.Theme.Edukthw13" />
+
+    <!-- тема для сплеш-скрина -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/space_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="windowSplashScreenAnimationDuration">300</item>
+        <item name="postSplashScreenTheme">@style/Theme.Edukthw13</item>
+    </style>
+
+    <style name="Widget.App.SpaceCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/space_surface</item>
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/space_outline_variant</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.App.SpaceCard.Sun">
+        <item name="cardBackgroundColor">@color/space_sun_card</item>
+        <item name="strokeColor">@color/space_outline</item>
+    </style>
 </resources>

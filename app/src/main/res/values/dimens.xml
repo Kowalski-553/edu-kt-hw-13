@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="card_corner_radius">20dp</dimen>
+    <dimen name="card_spacing">12dp</dimen>
+
+    <dimen name="planet_card_min_height">156dp</dimen>
+    <dimen name="planet_art_size">176dp</dimen>
+    <dimen name="planet_art_offset_x">53dp</dimen>
+    <dimen name="planet_art_offset_y">-53dp</dimen>
+    <dimen name="planet_text_end_padding">96dp</dimen>
+
+    <dimen name="sun_card_min_height">160dp</dimen>
+    <dimen name="sun_art_size">236dp</dimen>
+    <dimen name="sun_art_offset_x">71dp</dimen>
+    <dimen name="sun_art_offset_y">-71dp</dimen>
+    <dimen name="sun_text_end_padding">104dp</dimen>
+
+    <dimen name="edit_art_size">72dp</dimen>
+    <dimen name="edit_art_offset_x">24dp</dimen>
+    <dimen name="edit_art_offset_y">-24dp</dimen>
+    <dimen name="edit_header_height">64dp</dimen>
+
+    <dimen name="list_bottom_padding">88dp</dimen>
+</resources>
