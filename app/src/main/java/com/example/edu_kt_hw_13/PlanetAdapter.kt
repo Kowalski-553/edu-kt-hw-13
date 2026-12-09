@@ -1,8 +1,12 @@
 package com.example.edu_kt_hw_13
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.widget.ImageViewCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -22,6 +26,11 @@ class PlanetAdapter(
     private val displayDecimalFormat = NumberFormat.getNumberInstance().apply {
         maximumFractionDigits = 1
     }
+
+    /**
+     * id планет, у которых раскрыта инфа Подробнее
+     */
+    private val expandedPlanetIds = mutableSetOf<String>()
 
     override fun getItemViewType(position: Int): Int =
         if (getItem(position).isPlanet) TYPE_PLANET else TYPE_NOT_PLANET
@@ -63,6 +72,8 @@ class PlanetAdapter(
                 if (planet.isPlanet) R.color.space_text_primary else R.color.space_non_planet_text
             val secondaryTextColorRes =
                 if (planet.isPlanet) R.color.space_text_secondary else R.color.space_non_planet_text
+            val accentTextColorRes =
+                if (planet.isPlanet) R.color.space_secondary else R.color.space_non_planet_text
 
             binding.root.setCardBackgroundColor(ContextCompat.getColor(context, backgroundRes))
             binding.planetName.setTextColor(ContextCompat.getColor(context, textColorRes))
@@ -70,7 +81,37 @@ class PlanetAdapter(
             binding.planetDiameter.setTextColor(ContextCompat.getColor(context, secondaryTextColorRes))
             binding.planetDistance.setTextColor(ContextCompat.getColor(context, secondaryTextColorRes))
             binding.planetImage.setImageResource(planet.art.imageRes)
+
+            val accentColor = ContextCompat.getColor(context, accentTextColorRes)
+            binding.detailsToggle.setTextColor(accentColor)
+            ImageViewCompat.setImageTintList(
+                binding.detailsChevron,
+                ColorStateList.valueOf(accentColor),
+            )
+            renderDetails(expanded = expandedPlanetIds.contains(planet.id))
+
+            val detailsClickListener = View.OnClickListener { toggleDetails(planet) }
+            binding.planetName.setOnClickListener(detailsClickListener)
+            binding.detailsToggleRow.setOnClickListener(detailsClickListener)
             binding.root.setOnClickListener { listener.onPlanetClick(planet) }
+        }
+
+        private fun toggleDetails(planet: Planet) {
+            val expanded = !expandedPlanetIds.contains(planet.id)
+            if (expanded) {
+                expandedPlanetIds.add(planet.id)
+            } else {
+                expandedPlanetIds.remove(planet.id)
+            }
+            renderDetails(expanded)
+        }
+
+        private fun renderDetails(expanded: Boolean) {
+            binding.detailsGroup.isVisible = expanded
+            binding.detailsToggle.setText(
+                if (expanded) R.string.details_collapse else R.string.details_expand
+            )
+            binding.detailsChevron.rotation = if (expanded) 180f else 0f
         }
     }
 
