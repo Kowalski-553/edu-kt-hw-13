@@ -34,43 +34,87 @@
             android:paddingEnd="@dimen/planet_text_end_padding"
             android:paddingBottom="12dp">
 
+            <!-- Заголовок тоже раскрывает подробности, как в референсном проекте -->
             <TextView
                 android:id="@+id/planetName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:clickable="true"
                 android:ellipsize="end"
+                android:focusable="true"
                 android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
                 android:textColor="@color/space_text_primary"
                 android:textStyle="bold"
                 tools:text="Земля" />
 
-            <TextView
-                android:id="@+id/planetType"
+            <!-- скрываем инфо о планете под Подробнее -->
+            <LinearLayout
+                android:id="@+id/detailsToggleRow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                android:textColor="@color/space_text_secondary"
-                tools:text="Планета" />
+                android:layout_marginTop="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                tools:ignore="UseCompoundDrawables">
 
-            <TextView
-                android:id="@+id/planetDiameter"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/detailsToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/details_expand"
+                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                    android:textColor="@color/space_secondary"
+                    tools:text="Подробнее" />
+
+                <ImageView
+                    android:id="@+id/detailsChevron"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="2dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_expand_more"
+                    app:tint="@color/space_secondary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/detailsGroup"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                android:textColor="@color/space_text_secondary"
-                tools:text="Диаметр: 12 742 км" />
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
 
-            <TextView
-                android:id="@+id/planetDistance"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                android:textColor="@color/space_text_secondary"
-                tools:text="От Солнца: 149,6 млн км" />
+                <TextView
+                    android:id="@+id/planetType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/space_text_secondary"
+                    tools:text="Планета" />
+
+                <TextView
+                    android:id="@+id/planetDiameter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/space_text_secondary"
+                    tools:text="Диаметр: 12 742 км" />
+
+                <TextView
+                    android:id="@+id/planetDistance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/space_text_secondary"
+                    tools:text="От Солнца: 149,6 млн км" />
+            </LinearLayout>
+
         </LinearLayout>
     </FrameLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -23,6 +23,9 @@
     <string name="planet_is_planet">Планета</string>
     <string name="planet_is_not_planet">Не планета</string>
 
+    <string name="details_expand">Подробнее</string>
+    <string name="details_collapse">Свернуть</string>
+
     <string name="empty_planets_title">Пока нет планет</string>
     <string name="empty_planets_hint">Нажмите «+», чтобы добавить первую планету</string>
 
